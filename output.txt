@@ -1,0 +1,1531 @@
+===== python version =====
+Python 3.13.9
+===== mongosh version =====
+2.14.3
+===== pip install =====
+  WARNING: The script tqdm.exe is installed in 'C:\Users\Serhii\anaconda3\Scripts' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+  WARNING: The script dotenv.exe is installed in 'C:\Users\Serhii\anaconda3\Scripts' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+  WARNING: The script kaggle.exe is installed in 'C:\Users\Serhii\anaconda3\Scripts' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+streamlit 1.51.0 requires pandas<3,>=1.4.0, but you have pandas 3.0.3 which is incompatible.
+===== 01_load_data.py =====
+C:\Users\Serhii\anaconda3\Lib\site-packages\pymongo\pyopenssl_context.py:340: CryptographyDeprecationWarning: Parsed a serial number which wasn't positive (i.e., it was negative or zero), which is disallowed by RFC 5280. Loading this certificate will cause an exception in a future release of cryptography.
+  _crypto.X509.from_cryptography(x509.load_der_x509_certificate(cert))
+Завантажуємо 114000 треків...
+
+100%|██████████| 114/114 [05:28<00:00,  3.00s/it]
+100%|██████████| 114/114 [05:28<00:00,  2.89s/it]
+Завантажено документів: 113999
+Приклад документа:
+{'_id': ObjectId('6b0efddb46ee5c63996bb202'), 'Unnamed: 0': 0, 'track_id': '5SuOikwiRyPMVoIQDJUgSV', 'artists': 'Gen Hoshino', 'album_name': 'Comedy', 'track_name': 'Comedy', 'popularity': 73, 'duration_ms': 230666, 'explicit': False, 'danceability': 0.676, 'energy': 0.461, 'key': 1, 'loudness': -6.746, 'mode': 0, 'speechiness': 0.143, 'acousticness': 0.0322, 'instrumentalness': 1.01e-06, 'liveness': 0.358, 'valence': 0.715, 'tempo': 87.917, 'time_signature': 4, 'track_genre': 'acoustic'}
+===== 02_transform.js =====
+Трансформацію завершено.
+Документів у tracks: 113999
+Приклад документа:
+{
+  _id: ObjectId('6b0eff28ed9aafbbb9686a58'),
+  track_id: '5SuOikwiRyPMVoIQDJUgSV',
+  album_name: 'Comedy',
+  track_name: 'Comedy',
+  popularity: 73,
+  duration_ms: 230666,
+  explicit: false,
+  track_genre: 'acoustic',
+  artists: [
+    'Gen Hoshino'
+  ],
+  audio_features: {
+    danceability: 0.676,
+    energy: 0.461,
+    loudness: -6.746,
+    speechiness: 0.143,
+    acousticness: 0.0322,
+    instrumentalness: 0.00000101,
+    liveness: 0.358,
+    valence: 0.715,
+    tempo: 87.917,
+    key: 1,
+    mode: 0,
+    time_signature: 4
+  },
+  duration_sec: 230.7,
+  popularity_tier: 'high'
+}
+===== part2_queries.js =====
+
+=== Завдання 1. Треки для вечірки ===
+Знайдено треків: 7311
+[
+  {
+    track_name: 'Calm Down (with Selena Gomez)',
+    popularity: 92,
+    track_genre: 'pop',
+    artists: [
+      'Rema',
+      'Selena Gomez'
+    ],
+    audio_features: {
+      danceability: 0.801,
+      energy: 0.806
+    },
+    duration_sec: 239.3
+  },
+  {
+    track_name: 'LOKERA',
+    popularity: 91,
+    track_genre: 'latin',
+    artists: [
+      'Rauw Alejandro',
+      'Lyanno',
+      'Brray'
+    ],
+    audio_features: {
+      danceability: 0.834,
+      energy: 0.828
+    },
+    duration_sec: 195.3
+  },
+  {
+    track_name: 'LOKERA',
+    popularity: 91,
+    track_genre: 'latino',
+    artists: [
+      'Rauw Alejandro',
+      'Lyanno',
+      'Brray'
+    ],
+    audio_features: {
+      danceability: 0.834,
+      energy: 0.828
+    },
+    duration_sec: 195.3
+  },
+  {
+    track_name: 'Party',
+    popularity: 90,
+    track_genre: 'reggaeton',
+    artists: [
+      'Bad Bunny',
+      'Rauw Alejandro'
+    ],
+    audio_features: {
+      danceability: 0.829,
+      energy: 0.799
+    },
+    duration_sec: 227.6
+  },
+  {
+    track_name: 'Party',
+    popularity: 90,
+    track_genre: 'reggae',
+    artists: [
+      'Bad Bunny',
+      'Rauw Alejandro'
+    ],
+    audio_features: {
+      danceability: 0.829,
+      energy: 0.799
+    },
+    duration_sec: 227.6
+  },
+  {
+    track_name: 'Party',
+    popularity: 90,
+    track_genre: 'latino',
+    artists: [
+      'Bad Bunny',
+      'Rauw Alejandro'
+    ],
+    audio_features: {
+      danceability: 0.829,
+      energy: 0.799
+    },
+    duration_sec: 227.6
+  },
+  {
+    track_name: 'One Kiss (with Dua Lipa)',
+    popularity: 89,
+    track_genre: 'house',
+    artists: [
+      'Calvin Harris',
+      'Dua Lipa'
+    ],
+    audio_features: {
+      danceability: 0.791,
+      energy: 0.862
+    },
+    duration_sec: 214.8
+  },
+  {
+    track_name: 'About Damn Time',
+    popularity: 89,
+    track_genre: 'hip-hop',
+    artists: [
+      'Lizzo'
+    ],
+    audio_features: {
+      danceability: 0.836,
+      energy: 0.743
+    },
+    duration_sec: 191.8
+  },
+  {
+    track_name: 'One Kiss (with Dua Lipa)',
+    popularity: 89,
+    track_genre: 'dance',
+    artists: [
+      'Calvin Harris',
+      'Dua Lipa'
+    ],
+    audio_features: {
+      danceability: 0.791,
+      energy: 0.862
+    },
+    duration_sec: 214.8
+  },
+  {
+    track_name: 'One Kiss (with Dua Lipa)',
+    popularity: 89,
+    track_genre: 'pop',
+    artists: [
+      'Calvin Harris',
+      'Dua Lipa'
+    ],
+    audio_features: {
+      danceability: 0.791,
+      energy: 0.862
+    },
+    duration_sec: 214.8
+  }
+]
+
+=== Завдання 2. Виконавці з популярними треками ===
+[
+  {
+    tracks_count: 3,
+    min_popularity: 89,
+    artist: 'Harry Styles',
+    avg_popularity: 92
+  },
+  {
+    tracks_count: 5,
+    min_popularity: 86,
+    artist: 'Olivia Rodrigo',
+    avg_popularity: 87.4
+  },
+  {
+    tracks_count: 3,
+    min_popularity: 79,
+    artist: 'IVE',
+    avg_popularity: 84
+  },
+  {
+    tracks_count: 3,
+    min_popularity: 81,
+    artist: 'Morgan Wallen',
+    avg_popularity: 83.3
+  },
+  {
+    tracks_count: 5,
+    min_popularity: 80,
+    artist: 'One Direction',
+    avg_popularity: 83
+  },
+  {
+    tracks_count: 8,
+    min_popularity: 77,
+    artist: 'Lil Nas X',
+    avg_popularity: 82.8
+  },
+  {
+    tracks_count: 5,
+    min_popularity: 76,
+    artist: 'Måneskin',
+    avg_popularity: 82.6
+  },
+  {
+    tracks_count: 3,
+    min_popularity: 80,
+    artist: 'TV Girl',
+    avg_popularity: 81.7
+  },
+  {
+    tracks_count: 6,
+    min_popularity: 69,
+    artist: 'Mora',
+    avg_popularity: 80.3
+  },
+  {
+    tracks_count: 3,
+    min_popularity: 79,
+    artist: 'Luke Combs',
+    avg_popularity: 80.3
+  },
+  {
+    tracks_count: 3,
+    min_popularity: 70,
+    artist: 'Maroon 5',
+    avg_popularity: 79.7
+  },
+  {
+    tracks_count: 6,
+    min_popularity: 75,
+    artist: 'Mitski',
+    avg_popularity: 78.3
+  },
+  {
+    tracks_count: 3,
+    min_popularity: 74,
+    artist: 'Mark Ronson',
+    avg_popularity: 78.3
+  },
+  {
+    tracks_count: 4,
+    min_popularity: 75,
+    artist: 'LE SSERAFIM',
+    avg_popularity: 78
+  },
+  {
+    tracks_count: 3,
+    min_popularity: 73,
+    artist: 'Beach Bunny',
+    avg_popularity: 78
+  },
+  {
+    tracks_count: 5,
+    min_popularity: 69,
+    artist: 'Shubh',
+    avg_popularity: 77.8
+  },
+  {
+    tracks_count: 4,
+    min_popularity: 65,
+    artist: 'SZA',
+    avg_popularity: 77.8
+  },
+  {
+    tracks_count: 3,
+    min_popularity: 75,
+    artist: 'Jhay Cortez',
+    avg_popularity: 77.7
+  },
+  {
+    tracks_count: 3,
+    min_popularity: 76,
+    artist: 'Mother Mother',
+    avg_popularity: 77.3
+  },
+  {
+    tracks_count: 4,
+    min_popularity: 72,
+    artist: 'Tiago PZK',
+    avg_popularity: 77
+  }
+]
+
+=== Завдання 3. Нетипові треки ===
+Жанрів з нетиповими треками: 112
+Всього нетипових треків: 3506
+[
+  {
+    genre: 'acoustic',
+    avg_tempo: 119,
+    outlier_threshold: 178.5,
+    outlier_tracks: [
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686a5b'),
+        track_name: "Can't Help Falling In Love",
+        popularity: 71,
+        artists: [
+          'Kina Grannis'
+        ],
+        audio_features: {
+          tempo: 181.74
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686a78'),
+        track_name: 'All I Want For Christmas Is A Real Good Tan',
+        popularity: 0,
+        artists: [
+          'Chord Overstreet'
+        ],
+        audio_features: {
+          tempo: 202.019
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686aae'),
+        track_name: 'Brave',
+        popularity: 70,
+        artists: [
+          'Sara Bareilles'
+        ],
+        audio_features: {
+          tempo: 185.063
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686ad5'),
+        track_name: 'Believer (Remix)',
+        popularity: 42,
+        artists: [
+          'Ben Woodward'
+        ],
+        audio_features: {
+          tempo: 187.484
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686b7d'),
+        track_name: '30,000 Feet',
+        popularity: 57,
+        artists: [
+          'Ben Rector'
+        ],
+        audio_features: {
+          tempo: 179.921
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686b8c'),
+        track_name: 'Shallow - Acoustic',
+        popularity: 52,
+        artists: [
+          'Tyler Ward',
+          'Madysyn'
+        ],
+        audio_features: {
+          tempo: 187.057
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686bb9'),
+        track_name: '太陽さん',
+        popularity: 55,
+        artists: [
+          'Ichiko Aoba'
+        ],
+        audio_features: {
+          tempo: 181.988
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686bd8'),
+        track_name: 'Fast Car',
+        popularity: 61,
+        artists: [
+          'Boyce Avenue',
+          'Kina Grannis'
+        ],
+        audio_features: {
+          tempo: 204.961
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686bf7'),
+        track_name: 'Wish List',
+        popularity: 46,
+        artists: [
+          'Canyon City'
+        ],
+        audio_features: {
+          tempo: 201.008
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686c17'),
+        track_name: 'The Legend of Olog-hai, Pt. 1',
+        popularity: 31,
+        artists: [
+          'The Bridge City Sinners'
+        ],
+        audio_features: {
+          tempo: 182.379
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686c24'),
+        track_name: 'Anyone',
+        popularity: 53,
+        artists: [
+          'Bailey Jehl'
+        ],
+        audio_features: {
+          tempo: 199.805
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686c47'),
+        track_name: 'Living My Best Life',
+        popularity: 59,
+        artists: [
+          'Ben Rector'
+        ],
+        audio_features: {
+          tempo: 178.828
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686c5f'),
+        track_name: 'Running Up That Hill (A Deal With God) - Acoustic',
+        popularity: 51,
+        artists: [
+          'Jonah Baker'
+        ],
+        audio_features: {
+          tempo: 203.816
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686c7d'),
+        track_name: 'Nickel Plated',
+        popularity: 29,
+        artists: [
+          'Get Dead'
+        ],
+        audio_features: {
+          tempo: 179.92
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686c82'),
+        track_name: 'Somebody That I Used To Know',
+        popularity: 49,
+        artists: [
+          'Lúc'
+        ],
+        audio_features: {
+          tempo: 183.571
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686c89'),
+        track_name: 'Wanted Man',
+        popularity: 59,
+        artists: [
+          'Mat Kearney'
+        ],
+        audio_features: {
+          tempo: 203.651
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686c99'),
+        track_name: "Don't Know What I Want",
+        popularity: 24,
+        artists: [
+          'Gabrielle Aplin'
+        ],
+        audio_features: {
+          tempo: 180.075
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686caf'),
+        track_name: '8 Track',
+        popularity: 28,
+        artists: [
+          'Get Dead'
+        ],
+        audio_features: {
+          tempo: 197.008
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686ce7'),
+        track_name: 'Longest Night',
+        popularity: 43,
+        artists: [
+          'Howie Day'
+        ],
+        audio_features: {
+          tempo: 202.098
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686d2e'),
+        track_name: 'Pirates of the Caribbean Theme',
+        popularity: 30,
+        artists: [
+          'Eddie van der Meer'
+        ],
+        audio_features: {
+          tempo: 188.325
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686d3b'),
+        track_name: 'V: Fair Trade Death March',
+        popularity: 27,
+        artists: [
+          'RENT STRIKE'
+        ],
+        audio_features: {
+          tempo: 181.81
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686d5c'),
+        track_name: 'Suitcase',
+        popularity: 46,
+        artists: [
+          'JJ Heller'
+        ],
+        audio_features: {
+          tempo: 179.605
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686d87'),
+        track_name: 'Supermarket Flowers',
+        popularity: 45,
+        artists: [
+          'Postcards & Polaroids',
+          'Sad Boy'
+        ],
+        audio_features: {
+          tempo: 180.191
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686d90'),
+        track_name: 'Paperweight by Joshua Radin and Schuyler Fisk',
+        popularity: 49,
+        artists: [
+          'Joshua Radin'
+        ],
+        audio_features: {
+          tempo: 179.844
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686daf'),
+        track_name: 'Teenage Dream',
+        popularity: 48,
+        artists: [
+          'Sara Farell'
+        ],
+        audio_features: {
+          tempo: 179.911
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686db8'),
+        track_name: 'As Long as You Love Me',
+        popularity: 54,
+        artists: [
+          'Erato',
+          'Charlotte Almgren'
+        ],
+        audio_features: {
+          tempo: 202.996
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686dd6'),
+        track_name: 'Clawfoot',
+        popularity: 26,
+        artists: [
+          'Pigeon Pit'
+        ],
+        audio_features: {
+          tempo: 185.147
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686ddc'),
+        track_name: 'Sombody else - Acoustic',
+        popularity: 42,
+        artists: [
+          'Sara Farell'
+        ],
+        audio_features: {
+          tempo: 201.64
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686df6'),
+        track_name: 'Untainted Innocence',
+        popularity: 26,
+        artists: [
+          'Steve Pulvers'
+        ],
+        audio_features: {
+          tempo: 179.941
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686e07'),
+        track_name: 'Rivers',
+        popularity: 26,
+        artists: [
+          'Frank Turner'
+        ],
+        audio_features: {
+          tempo: 183.874
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686e0a'),
+        track_name: 'Dance, Motherfucker, Dance!',
+        popularity: 27,
+        artists: [
+          'Violent Femmes'
+        ],
+        audio_features: {
+          tempo: 193.395
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686e25'),
+        track_name: 'I Want It That Way - Acoustic Covers of Popular Songs',
+        popularity: 51,
+        artists: [
+          'Son&Dad',
+          'Filip Nordin'
+        ],
+        audio_features: {
+          tempo: 203.571
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686e2a'),
+        track_name: 'Cried Like A Baby',
+        popularity: 25,
+        artists: [
+          'Rory Block'
+        ],
+        audio_features: {
+          tempo: 179.76
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686e32'),
+        track_name: 'Make It Easy On Yourself',
+        popularity: 25,
+        artists: [
+          'Gail Blanco'
+        ],
+        audio_features: {
+          tempo: 180.048
+        }
+      }
+    ]
+  },
+  {
+    genre: 'afrobeat',
+    avg_tempo: 119.2,
+    outlier_threshold: 171.8,
+    outlier_tracks: [
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686e4c'),
+        track_name: 'Breaco',
+        popularity: 40,
+        artists: [
+          'Criolo'
+        ],
+        audio_features: {
+          tempo: 182.026
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686e5e'),
+        track_name: 'Tengo Luquita',
+        popularity: 45,
+        artists: [
+          'Juanafé'
+        ],
+        audio_features: {
+          tempo: 176.27
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686e72'),
+        track_name: 'Meghar Jolonga',
+        popularity: 25,
+        artists: [
+          'Pompi'
+        ],
+        audio_features: {
+          tempo: 200.152
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686e7e'),
+        track_name: 'Oxidados',
+        popularity: 35,
+        artists: [
+          'Plastilina Mosh'
+        ],
+        audio_features: {
+          tempo: 182.051
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686e95'),
+        track_name: 'Bala na Agulha',
+        popularity: 36,
+        artists: [
+          'BaianaSystem'
+        ],
+        audio_features: {
+          tempo: 180.052
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686e97'),
+        track_name: 'Makoti',
+        popularity: 0,
+        artists: [
+          'Hugh Masekela'
+        ],
+        audio_features: {
+          tempo: 220.081
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686e9b'),
+        track_name: 'Grajauex - Live',
+        popularity: 33,
+        artists: [
+          'Criolo',
+          'Emicida'
+        ],
+        audio_features: {
+          tempo: 176.67
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686ea6'),
+        track_name: 'Ruby',
+        popularity: 19,
+        artists: [
+          'Ali Farka Touré',
+          'Toumani Diabaté'
+        ],
+        audio_features: {
+          tempo: 177.659
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686ead'),
+        track_name: 'Bienvenidos A Mi Mundo',
+        popularity: 33,
+        artists: [
+          'Calle 13'
+        ],
+        audio_features: {
+          tempo: 189.895
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686eb1'),
+        track_name: 'Crece',
+        popularity: 31,
+        artists: [
+          'Jorge Drexler'
+        ],
+        audio_features: {
+          tempo: 174.931
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686eba'),
+        track_name: 'Ode To Mauricio Garces',
+        popularity: 33,
+        artists: [
+          'Plastilina Mosh'
+        ],
+        audio_features: {
+          tempo: 174.112
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686ec8'),
+        track_name: 'Makoti',
+        popularity: 0,
+        artists: [
+          'Hugh Masekela'
+        ],
+        audio_features: {
+          tempo: 220.081
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686ed0'),
+        track_name: 'Makoti',
+        popularity: 0,
+        artists: [
+          'Hugh Masekela'
+        ],
+        audio_features: {
+          tempo: 220.081
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686ed8'),
+        track_name: 'Bang Data',
+        popularity: 42,
+        artists: [
+          'Bang Data'
+        ],
+        audio_features: {
+          tempo: 171.958
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686f05'),
+        track_name: 'Coroné Antonio Bento',
+        popularity: 28,
+        artists: [
+          'Criolo'
+        ],
+        audio_features: {
+          tempo: 176.083
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686f0f'),
+        track_name: 'LadoB',
+        popularity: 25,
+        artists: [
+          'Afrocidade'
+        ],
+        audio_features: {
+          tempo: 192.004
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686f14'),
+        track_name: 'Mi Gente',
+        popularity: 25,
+        artists: [
+          'Timoneki',
+          'Silvana Estrada'
+        ],
+        audio_features: {
+          tempo: 175.815
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686f18'),
+        track_name: 'Dueña de Mi',
+        popularity: 25,
+        artists: [
+          'La Misa Negra'
+        ],
+        audio_features: {
+          tempo: 183.938
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686f24'),
+        track_name: 'Durante',
+        popularity: 27,
+        artists: [
+          'Jorge Drexler'
+        ],
+        audio_features: {
+          tempo: 177.914
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686f33'),
+        track_name: 'I´ve Got That Milton Pacheco Kinda Feeling - Melancolic Mix',
+        popularity: 28,
+        artists: [
+          'Plastilina Mosh'
+        ],
+        audio_features: {
+          tempo: 178.064
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686f41'),
+        track_name: 'Tomorrow',
+        popularity: 24,
+        artists: [
+          "Jor'dan Armstrong"
+        ],
+        audio_features: {
+          tempo: 174.967
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686f48'),
+        track_name: 'Esto Con Eso',
+        popularity: 25,
+        artists: [
+          'Calle 13'
+        ],
+        audio_features: {
+          tempo: 190.001
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686f4f'),
+        track_name: 'Tal Para Cual',
+        popularity: 27,
+        artists: [
+          'Calle 13'
+        ],
+        audio_features: {
+          tempo: 175.999
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686f52'),
+        track_name: 'Cumbia Milagrosa',
+        popularity: 23,
+        artists: [
+          'La Misa Negra'
+        ],
+        audio_features: {
+          tempo: 203.01
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686f63'),
+        track_name: 'Lambe-Lambe',
+        popularity: 23,
+        artists: [
+          'Samuca e a Selva',
+          'Illy'
+        ],
+        audio_features: {
+          tempo: 172.055
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686f7a'),
+        track_name: 'More Mess on My Thing',
+        popularity: 57,
+        artists: [
+          'The Poets Of Rhythm'
+        ],
+        audio_features: {
+          tempo: 190.509
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686f7c'),
+        track_name: 'Mictlán',
+        popularity: 23,
+        artists: [
+          'Timoneki'
+        ],
+        audio_features: {
+          tempo: 180.202
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686fb3'),
+        track_name: 'Ivory and Blue - Reprise',
+        popularity: 22,
+        artists: [
+          'Menahan Street Band'
+        ],
+        audio_features: {
+          tempo: 174.761
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686fba'),
+        track_name: 'Bienvenidos A Mi Mundo',
+        popularity: 24,
+        artists: [
+          'Calle 13'
+        ],
+        audio_features: {
+          tempo: 189.895
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686fcd'),
+        track_name: "Sabrina (feat. Oscar D'León)",
+        popularity: 23,
+        artists: [
+          'Los Amigos Invisibles',
+          "Oscar D'León"
+        ],
+        audio_features: {
+          tempo: 195.646
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686fd1'),
+        track_name: 'Batom',
+        popularity: 21,
+        artists: [
+          'ATR',
+          'Luedji Luna'
+        ],
+        audio_features: {
+          tempo: 194.015
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686fdb'),
+        track_name: 'Uiyi Guaye',
+        popularity: 22,
+        artists: [
+          'Calle 13'
+        ],
+        audio_features: {
+          tempo: 183.918
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686fdd'),
+        track_name: 'Blow My Mind - Spanish Remix',
+        popularity: 20,
+        artists: [
+          'Limoblaze',
+          'Ada Betsabe',
+          'Principal'
+        ],
+        audio_features: {
+          tempo: 189.916
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686fe5'),
+        track_name: 'Juaneco Y La Negra',
+        popularity: 20,
+        artists: [
+          'Thee Commons'
+        ],
+        audio_features: {
+          tempo: 192.492
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9686fec'),
+        track_name: 'Haja Axé',
+        popularity: 20,
+        artists: [
+          'Samuca e a Selva',
+          'Onã'
+        ],
+        audio_features: {
+          tempo: 179.938
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9687058'),
+        track_name: 'An Epic Story',
+        popularity: 20,
+        artists: [
+          'Mulatu Astatke',
+          'The Heliocentrics'
+        ],
+        audio_features: {
+          tempo: 173.954
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb968705e'),
+        track_name: 'Oxidados',
+        popularity: 20,
+        artists: [
+          'Plastilina Mosh'
+        ],
+        audio_features: {
+          tempo: 182.069
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb96870a6'),
+        track_name: 'Se Vale To-To',
+        popularity: 21,
+        artists: [
+          'Calle 13'
+        ],
+        audio_features: {
+          tempo: 175.979
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb96870c5'),
+        track_name: 'Baile De Los Pobres',
+        popularity: 21,
+        artists: [
+          'Calle 13'
+        ],
+        audio_features: {
+          tempo: 179.996
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb96870d4'),
+        track_name: 'Forgiveness',
+        popularity: 18,
+        artists: [
+          'Eddie Neblett'
+        ],
+        audio_features: {
+          tempo: 172.031
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb96870d8'),
+        track_name: 'Playa Azul',
+        popularity: 21,
+        artists: [
+          'Los Amigos Invisibles'
+        ],
+        audio_features: {
+          tempo: 175.979
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb968710f'),
+        track_name: 'Vai C Bom',
+        popularity: 18,
+        artists: [
+          'Zé Bigode Orquestra'
+        ],
+        audio_features: {
+          tempo: 189.944
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb968713b'),
+        track_name: 'Life',
+        popularity: 17,
+        artists: [
+          'Sharyn',
+          'Triple O'
+        ],
+        audio_features: {
+          tempo: 180.071
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9687151'),
+        track_name: 'Pipi',
+        popularity: 20,
+        artists: [
+          'Los Amigos Invisibles'
+        ],
+        audio_features: {
+          tempo: 174.968
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9687163'),
+        track_name: 'Life of Grace',
+        popularity: 34,
+        artists: [
+          'Louis Pascal'
+        ],
+        audio_features: {
+          tempo: 193.616
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb968716f'),
+        track_name: 'Searching',
+        popularity: 16,
+        artists: [
+          'Jlyricz'
+        ],
+        audio_features: {
+          tempo: 204.128
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb96871ab'),
+        track_name: 'Donde Vas',
+        popularity: 16,
+        artists: [
+          'Timoneki'
+        ],
+        audio_features: {
+          tempo: 180.008
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb96871c7'),
+        track_name: 'Who Am I (Psalm 8:4)',
+        popularity: 16,
+        artists: [
+          'Azarel',
+          'Leor'
+        ],
+        audio_features: {
+          tempo: 184.058
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb96871e6'),
+        track_name: 'Freguês da Meia Noite (Instrumental)',
+        popularity: 15,
+        artists: [
+          'Criolo'
+        ],
+        audio_features: {
+          tempo: 175.949
+        }
+      },
+      {
+        _id: ObjectId('6b0eff28ed9aafbbb9687211'),
+        track_name: 'Me Voy Pa’ Porce',
+        popularity: 16,
+        artists: [
+          'La Misa Negra'
+        ],
+        audio_features: {
+          tempo: 178.022
+        }
+      }
+    ]
+  }
+]
+
+=== Завдання 4. Треки для фонової роботи ===
+Знайдено треків: 9324
+[
+  {
+    track_name: 'everything i wanted',
+    popularity: 86,
+    explicit: false,
+    track_genre: 'electro',
+    artists: [
+      'Billie Eilish'
+    ],
+    audio_features: {
+      loudness: -14.454,
+      speechiness: 0.0994,
+      instrumentalness: 0.657
+    }
+  },
+  {
+    track_name: 'Clean White Noise - Loopable with no fade',
+    popularity: 85,
+    explicit: false,
+    track_genre: 'sleep',
+    artists: [
+      'White Noise Baby Sleep',
+      'White Noise for Babies'
+    ],
+    audio_features: {
+      loudness: -28.46,
+      speechiness: 0,
+      instrumentalness: 1
+    }
+  },
+  {
+    track_name: 'Experience',
+    popularity: 79,
+    explicit: false,
+    track_genre: 'ambient',
+    artists: [
+      'Ludovico Einaudi',
+      'Daniel Hope',
+      'I Virtuosi Italiani'
+    ],
+    audio_features: {
+      loudness: -10.634,
+      speechiness: 0.0376,
+      instrumentalness: 0.961
+    }
+  },
+  {
+    track_name: 'Experience',
+    popularity: 79,
+    explicit: false,
+    track_genre: 'classical',
+    artists: [
+      'Ludovico Einaudi',
+      'Daniel Hope',
+      'I Virtuosi Italiani'
+    ],
+    audio_features: {
+      loudness: -10.634,
+      speechiness: 0.0376,
+      instrumentalness: 0.961
+    }
+  },
+  {
+    track_name: 'Show Me How',
+    popularity: 79,
+    explicit: false,
+    track_genre: 'indie',
+    artists: [
+      'Men I Trust'
+    ],
+    audio_features: {
+      loudness: -11.997,
+      speechiness: 0.0415,
+      instrumentalness: 0.534
+    }
+  },
+  {
+    track_name: 'Show Me How',
+    popularity: 79,
+    explicit: false,
+    track_genre: 'indie-pop',
+    artists: [
+      'Men I Trust'
+    ],
+    audio_features: {
+      loudness: -11.997,
+      speechiness: 0.0415,
+      instrumentalness: 0.534
+    }
+  },
+  {
+    track_name: 'K.',
+    popularity: 78,
+    explicit: false,
+    track_genre: 'ambient',
+    artists: [
+      'Cigarettes After Sex'
+    ],
+    audio_features: {
+      loudness: -10.261,
+      speechiness: 0.0265,
+      instrumentalness: 0.846
+    }
+  },
+  {
+    track_name: 'K.',
+    popularity: 78,
+    explicit: false,
+    track_genre: 'indie',
+    artists: [
+      'Cigarettes After Sex'
+    ],
+    audio_features: {
+      loudness: -10.261,
+      speechiness: 0.0265,
+      instrumentalness: 0.846
+    }
+  },
+  {
+    track_name: 'K.',
+    popularity: 78,
+    explicit: false,
+    track_genre: 'indie-pop',
+    artists: [
+      'Cigarettes After Sex'
+    ],
+    audio_features: {
+      loudness: -10.261,
+      speechiness: 0.0265,
+      instrumentalness: 0.846
+    }
+  },
+  {
+    track_name: 'i was all over her',
+    popularity: 77,
+    explicit: false,
+    track_genre: 'indie-pop',
+    artists: [
+      'salvia palth'
+    ],
+    audio_features: {
+      loudness: -12.835,
+      speechiness: 0.0292,
+      instrumentalness: 0.853
+    }
+  }
+]
+===== part3_indexes.js =====
+
+=== Завдання 1 ===
+
+--- Запит 1 БЕЗ індексу ---
+stages:              SORT <- COLLSCAN
+indexName:           -
+nReturned:           354
+totalKeysExamined:   0
+totalDocsExamined:   113999
+executionTimeMillis: 88
+
+--- Запит 1 З індексом ---
+stages:              FETCH <- IXSCAN
+indexName:           genre_pop_dance
+nReturned:           354
+totalKeysExamined:   412
+totalDocsExamined:   354
+executionTimeMillis: 2
+
+=== Завдання 2 ===
+
+--- Запит 2 БЕЗ індексу ---
+stages:              COLLSCAN
+indexName:           -
+nReturned:           16141
+totalKeysExamined:   0
+totalDocsExamined:   113999
+executionTimeMillis: 137
+
+--- Запит 2 З індексом ---
+stages:              FETCH <- IXSCAN
+indexName:           work_music
+nReturned:           16141
+totalKeysExamined:   16602
+totalDocsExamined:   16141
+executionTimeMillis: 37
+
+--- Запит 2 (з loudness) З індексом ---
+stages:              FETCH <- IXSCAN
+indexName:           work_music
+nReturned:           9324
+totalKeysExamined:   16602
+totalDocsExamined:   16141
+executionTimeMillis: 45
+
+=== Завдання 3 ===
+
+--- Запит 3 без проєкції ---
+stages:              FETCH <- IXSCAN
+indexName:           genre_pop_dance
+nReturned:           317
+totalKeysExamined:   317
+totalDocsExamined:   317
+executionTimeMillis: 0
+
+--- Запит 3 з проєкцією {_id:0, track_genre:1, popularity:1} ---
+stages:              PROJECTION_COVERED <- IXSCAN
+indexName:           genre_pop_dance
+nReturned:           317
+totalKeysExamined:   317
+totalDocsExamined:   0
+executionTimeMillis: 0
+
+Індекси колекції:
+[
+  {
+    v: 2,
+    key: {
+      _id: 1
+    },
+    name: '_id_'
+  },
+  {
+    v: 2,
+    key: {
+      track_genre: 1,
+      popularity: -1,
+      'audio_features.danceability': 1
+    },
+    name: 'genre_pop_dance'
+  },
+  {
+    v: 2,
+    key: {
+      explicit: 1,
+      'audio_features.instrumentalness': 1,
+      'audio_features.speechiness': 1
+    },
+    name: 'work_music'
+  }
+]
+===== DONE =====
